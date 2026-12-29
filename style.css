@@ -1,0 +1,118 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --gutter: clamp(20px, 5vw, 80px);
+  --display: "Gasoek One", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font: 500 1.0625rem/1.6 var(--body);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: 0.25em; }
+
+/* 첫머리 */
+.intro {
+  padding: clamp(48px, 9vw, 128px) var(--gutter) clamp(40px, 6vw, 88px);
+}
+.intro h1 {
+  font: 400 clamp(2.4rem, 11.8vw, 10rem)/1.1 var(--display);
+}
+.intro h1 span { display: block; }
+.intro p {
+  max-width: 34em;
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+/* 앱 띠: 바탕과 글자 색은 각 앱의 화면에서 가져온다 */
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(116px, 25vw, 320px);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(16px, 5vw, 80px);
+  height: clamp(208px, 27vw, 380px);
+  padding: 0 var(--gutter);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  text-decoration: none;
+}
+.app-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+.app-name {
+  font: 900 clamp(1.6rem, 5.6vw, 5.25rem)/1.12 var(--body);
+  letter-spacing: -0.045em;
+}
+.app-desc {
+  max-width: 30em;
+  margin-top: clamp(8px, 1.2vw, 18px);
+  font-size: clamp(0.9375rem, 1.4vw, 1.1875rem);
+  line-height: 1.5;
+}
+.app-open {
+  margin-top: clamp(8px, 1.2vw, 18px);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.app-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: clamp(28px, 3.6vw, 52px);
+  border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent);
+  border-radius: clamp(12px, 1.7vw, 22px) clamp(12px, 1.7vw, 22px) 0 0;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (min-width: 720px) {
+  .app:hover .app-shot,
+  .app:focus-visible .app-shot { transform: translateY(-24px); }
+}
+.app:focus-visible {
+  outline: 4px solid var(--fg);
+  outline-offset: -8px;
+}
+
+/* 끝머리 */
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(48px, 7vw, 96px) var(--gutter);
+}
+.more h2 {
+  margin-bottom: 14px;
+  font: 900 1.5rem/1.2 var(--body);
+  letter-spacing: -0.03em;
+}
+.more li a,
+.more p a { display: inline-block; padding: 6px 0; }
+.more a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .app-open { font-size: 0.9375rem; }
+}
+
+@media (max-width: 370px) {
+  .app { grid-template-columns: minmax(0, 1fr) 132px; height: 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shot { transition: none; }
+}
